@@ -164,7 +164,7 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
             case 5: return "I scraped your subnet traffic. Stop posting for them.";
             case 6: return "Watched your last VIP meetup from across the street...";
             case 7: return "I'm already in your district, V. One more push...";
-            case 8: return "NO MORE SCREENS, V. Meet me in the street or I'll find you.";
+            case 8: return "NO MORE SCREENS, V. Meet me out there — or I'll find you.";
             case 9: return "[SIGNAL TERMINATED]";
             default: return "";
         }
@@ -229,10 +229,10 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
             case 7:
                 return "I'm done sharing you with thousands of strangers, V. My deck is hot, my optics are locked on your feed, and I'm already in your district. One more push and we're meeting face to face.";
             case 8:
-                let spotLabel = StrLen(this.m_showdownSpotName) > 0 ? s"\(this.m_showdownSpotName) (\(this.m_showdownDistrict))" : "the street outside";
-                return s"NO MORE SCREENS, V. I'm waiting at \(spotLabel). Come settle this — or I'll track your subnet and find you on the street myself.";
+                let distLabel = StrLen(this.m_showdownDistrict) > 0 ? s" (\(this.m_showdownDistrict))" : "";
+                return s"NO MORE SCREENS, V. I'm waiting for you out on the pier\(distLabel). Come settle this face to face — or I'll track your subnet and find you myself.";
             case 9:
-                return "SIGNAL TERMINATED — Obsessed netrunner @V_Watch3r was neutralized in a street showdown. N54 viral clip brought +450 subs & €$1,800 bounty.";
+                return "SIGNAL TERMINATED — Obsessed netrunner @V_Watch3r was neutralized in a showdown. N54 viral clip brought +450 subs & €$1,800 bounty.";
             default:
                 return "";
         }
@@ -289,7 +289,7 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
                 outComment.body = "Every upload just makes it worse. I'm two blocks away right now. Almost time to meet offline.";
                 break;
             default:
-                outComment.body = "Why are you still uploading?! Come face me in the street before I come find you myself.";
+                outComment.body = "Why are you still uploading?! Come face me before I come find you myself.";
                 break;
         }
         return true;
@@ -395,23 +395,29 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
         return banner;
     }
 
+    private static func GetFixedShowdownPos() -> Vector4 {
+        return new Vector4(-2642.8064, -586.6073, 6.0448227, 1.0);
+    }
+
     private func StartShowdown(ocs: ref<OnlyCyberSkanksSystem>) -> Void {
         let game = this.GetGameInstance();
+        if this.m_stage >= 9 || !OCSSettings.IsStalkerEnabled(game) {
+            return;
+        }
         let player = GetPlayer(game);
         let playerPos = IsDefined(player) ? player.GetWorldPosition() : new Vector4(-1390.0, 1273.0, 25.0, 1.0);
 
-        let spot: MeetupSpot;
-        let usedSLS = StreetBridge.TryPickSafeStreetSpot(game, playerPos, 0, spot);
-        if !usedSLS {
-            spot = MeetupSpotPool.FindSpotNear(playerPos);
-        }
+        let fixedPos = OnlyCyberSkanksStalkerSystem.GetFixedShowdownPos();
+        let fallbackSpot = MeetupSpotPool.FindSpotNear(fixedPos);
+        let spotName = "The Pier";
+        let spotDistrict = StrLen(fallbackSpot.district) > 0 ? fallbackSpot.district : "Wellsprings";
 
-        this.m_showdownPos = spot.pos;
-        this.m_showdownPosX = spot.pos.X;
-        this.m_showdownPosY = spot.pos.Y;
-        this.m_showdownPosZ = spot.pos.Z;
-        this.m_showdownSpotName = spot.name;
-        this.m_showdownDistrict = spot.district;
+        this.m_showdownPos = fixedPos;
+        this.m_showdownPosX = fixedPos.X;
+        this.m_showdownPosY = fixedPos.Y;
+        this.m_showdownPosZ = fixedPos.Z;
+        this.m_showdownSpotName = spotName;
+        this.m_showdownDistrict = spotDistrict;
         this.m_showdownStartGameHour = this.GetCurrentGameHour(game);
         this.m_ambushOccurred = false;
         this.m_stalkerSpawned = false;
@@ -423,9 +429,9 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
         this.UpdateTrackerHUD();
 
         if IsDefined(ocs) {
-            ocs.PushActivityPublic(s"DANGER: Stalker @V_Watch3r is waiting at \(spot.name) (\(spot.district))!");
+            ocs.PushActivityPublic(s"DANGER: Stalker @V_Watch3r is waiting at \(spotName) (\(spotDistrict))!");
         }
-        this.ShowHUDNotice(s"STALKER ALERT: @V_Watch3r is waiting at \(spot.name) (\(spot.district))! Confront them or risk an ambush!");
+        this.ShowHUDNotice(s"STALKER ALERT: @V_Watch3r is waiting at \(spotName) (\(spotDistrict))! Confront them or risk an ambush!");
 
         this.m_monitorSeq += 1;
         GameInstance.GetDelaySystem(game).DelayCallback(
@@ -467,9 +473,14 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
             this.UpdateTrackerHUD();
             return;
         }
-        this.m_showdownPos = new Vector4(this.m_showdownPosX, this.m_showdownPosY, this.m_showdownPosZ, 1.0);
+        let fixedPos = OnlyCyberSkanksStalkerSystem.GetFixedShowdownPos();
+        this.m_showdownPos = fixedPos;
+        this.m_showdownPosX = fixedPos.X;
+        this.m_showdownPosY = fixedPos.Y;
+        this.m_showdownPosZ = fixedPos.Z;
         let spot = MeetupSpotPool.FindSpotNear(this.m_showdownPos);
-        StreetBridge.ResolveSpotLabel(game, this.m_showdownPos, spot.name, spot.district, this.m_showdownSpotName, this.m_showdownDistrict);
+        this.m_showdownSpotName = "The Pier";
+        this.m_showdownDistrict = StrLen(spot.district) > 0 ? spot.district : "Wellsprings";
         this.m_stalkerSpawned = false;
         this.m_spawnElapsed = 0.0;
         this.m_hasLastPos = false;
@@ -566,7 +577,11 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
     }
 
     private func SpawnStalkerNPC(game: GameInstance, player: ref<PlayerPuppet>, spawnPos: Vector4, isAmbush: Bool) -> Void {
-        let safePos = this.SnapSpawnPoint(game, player, spawnPos, player.GetWorldPosition().Z);
+        if this.m_stage != 8 || !OCSSettings.IsStalkerEnabled(game) {
+            return;
+        }
+        let refZ = isAmbush ? player.GetWorldPosition().Z : spawnPos.Z;
+        let safePos = isAmbush ? this.SnapSpawnPoint(game, player, spawnPos, refZ) : spawnPos;
         let spec = new DynamicEntitySpec();
         let recID = t"Character.arasaka_netrunner_netrunner3_ma";
         if !TDBID.IsValid(recID) {
@@ -654,6 +669,9 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
     }
 
     private func CompleteShowdownVictory(game: GameInstance) -> Void {
+        if this.m_stage >= 9 {
+            return;
+        }
         this.m_stage = 9;
         this.m_stalkerSpawned = false;
         this.m_monitorSeq += 1;
@@ -680,7 +698,7 @@ public class OnlyCyberSkanksStalkerSystem extends ScriptableSystem {
     }
 
     public func OnMonitorTick(seq: Int32) -> Void {
-        if seq != this.m_monitorSeq || this.m_stage != 8 {
+        if seq != this.m_monitorSeq || this.m_stage != 8 || !OCSSettings.IsStalkerEnabled(this.GetGameInstance()) {
             return;
         }
         let game = this.GetGameInstance();

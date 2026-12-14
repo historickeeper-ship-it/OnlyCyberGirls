@@ -290,7 +290,7 @@ protected cb func OnInitialize() -> Bool {
         }
         let stalker = OnlyCyberSkanksStalkerSystem.GetInstance(player.GetGame());
         let holo = HoloSystem.Get(player);
-        if IsDefined(stalker) && stalker.GetStage() >= 1 && IsDefined(holo) {
+        if IsDefined(stalker) && OCSSettings.IsStalkerEnabled(player.GetGame()) && stalker.GetStage() >= 1 && IsDefined(holo) {
             this.m_ocsStalkerContact.EnsureRegistered(holo);
         }
         this.QueueNextOCSStalkerPoll();
