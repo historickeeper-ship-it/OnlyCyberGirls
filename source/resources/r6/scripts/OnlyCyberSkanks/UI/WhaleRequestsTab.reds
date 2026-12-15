@@ -26,7 +26,7 @@ public class OCSWhaleRequestsTabController extends inkLogicController {
         header.Reparent(page);
 
         let intro = OCSUIFactory.CreateText(
-            "View active whale requests and keep a record of the ones you fulfill. Complete an active request with an original NSFW upload using its requested vibe.",
+            "View active whale requests and keep a record of the ones you fulfill. Complete an active request with an original SPICY upload using its requested vibe.",
             27,
             new HDRColor(0.88, 0.91, 0.98, 1.0)
         );
@@ -91,7 +91,7 @@ public class OCSWhaleRequestsTabController extends inkLogicController {
                 let vibe = CommentPool.GetVibeName(activeReq.requiredVibeIndex);
                 let reward = OCSSettings.ScaleEddies(game, activeReq.bonusEddies);
                 this.m_whaleRequestActiveText.SetText(
-                    s"@\(activeReq.whaleHandle) — \"\(activeReq.dmPrompt)\"  REQUIREMENT: FEED NSFW + [\(vibe)]  |  BONUS: +€$\(reward)"
+                    s"@\(activeReq.whaleHandle) — \"\(activeReq.dmPrompt)\"  REQUIREMENT: FEED SPICY + [\(vibe)]  |  BONUS: +€$\(reward)"
                 );
             } else {
                 this.m_whaleRequestActiveText.SetText(

@@ -115,7 +115,7 @@ public class OCSGalleryTabController extends inkLogicController {
         infoCol.SetChildMargin(new inkMargin(0.0, 0.0, 0.0, 14.0));
         infoCol.Reparent(drawerInner);
 
-        // Feed Area Filter Row: ALL | SFW | NSFW
+        // Feed Area Filter Row: ALL | FASHION | SPICY
         let filterRow = new inkHorizontalPanel();
         filterRow.SetChildMargin(new inkMargin(0.0, 0.0, 12.0, 0.0));
         filterRow.Reparent(infoCol);
@@ -126,13 +126,13 @@ public class OCSGalleryTabController extends inkLogicController {
         this.m_galFilterAllLabel = fAllBtn.GetWidget(n"Label") as inkText;
         fAllBtn.Reparent(filterRow);
 
-        let fSfwBtn = OCSUIFactory.CreateTabButton(this, "SFW", n"OnGalleryFilterSFW", 252.0);
+        let fSfwBtn = OCSUIFactory.CreateTabButton(this, "FASHION", n"OnGalleryFilterSFW", 252.0);
         fSfwBtn.SetSize(new Vector2(252.0, 50.0));
         this.m_galFilterSfwBg = fSfwBtn.GetWidget(n"Bg") as inkRectangle;
         this.m_galFilterSfwLabel = fSfwBtn.GetWidget(n"Label") as inkText;
         fSfwBtn.Reparent(filterRow);
 
-        let fNsfwBtn = OCSUIFactory.CreateTabButton(this, "NSFW", n"OnGalleryFilterNSFW", 252.0);
+        let fNsfwBtn = OCSUIFactory.CreateTabButton(this, "SPICY", n"OnGalleryFilterNSFW", 252.0);
         fNsfwBtn.SetSize(new Vector2(252.0, 50.0));
         this.m_galFilterNsfwBg = fNsfwBtn.GetWidget(n"Bg") as inkRectangle;
         this.m_galFilterNsfwLabel = fNsfwBtn.GetWidget(n"Label") as inkText;
@@ -442,13 +442,13 @@ public class OCSGalleryTabController extends inkLogicController {
             this.m_galFilterSfwBg.SetTintColor(this.m_galleryFilter == 1 ? new HDRColor(0.10, 0.44, 0.56, 1.0) : idleTint);
         }
         if IsDefined(this.m_galFilterSfwLabel) {
-            this.m_galFilterSfwLabel.SetText(s"SFW (\(sfwCount))");
+            this.m_galFilterSfwLabel.SetText(s"FASHION (\(sfwCount))");
         }
         if IsDefined(this.m_galFilterNsfwBg) {
             this.m_galFilterNsfwBg.SetTintColor(this.m_galleryFilter == 2 ? new HDRColor(0.72, 0.10, 0.42, 1.0) : idleTint);
         }
         if IsDefined(this.m_galFilterNsfwLabel) {
-            this.m_galFilterNsfwLabel.SetText(s"NSFW (\(nsfwCount))");
+            this.m_galFilterNsfwLabel.SetText(s"SPICY (\(nsfwCount))");
         }
 
         let published = this.CollectFilteredPublished(sys);
@@ -532,7 +532,7 @@ public class OCSGalleryTabController extends inkLogicController {
         let post: UploadedPost;
         let hasSessionPost = sys.FindPostByPhotoHash(shot.pathHash, post);
         let isPostNSFW = sys.IsPhotoNSFW(shot.pathHash);
-        let feedTag = isPostNSFW ? "[NSFW VAULT]" : "[SFW FEED]";
+        let feedTag = isPostNSFW ? "[SPICY VAULT]" : "[FASHION FEED]";
         if hasSessionPost {
             if IsDefined(this.m_publishedMetaText) {
                 this.m_publishedMetaText.SetTintColor(isPostNSFW ? new HDRColor(1.0, 0.34, 0.72, 1.0) : new HDRColor(0.30, 0.98, 0.65, 1.0));

@@ -962,8 +962,8 @@ public class OnlyCyberSkanksSystem extends ScriptableSystem {
         if this.m_activeWhaleReqId > 0 || this.GetOriginalUploadCount() < 1 {
             return "";
         }
-        // Whales love teasing V for spicy NSFW Vault drops after seeing SFW teasers (55%), or after NSFW drops (35%)
-        let chance = justPostedNSFW ? 35 : 55;
+        // 35% chance a Corpo Whale DMs V asking for a SPICY Vault drop after an original upload
+        let chance = 35;
         if RandRange(0, 100) >= chance {
             return "";
         }
@@ -973,7 +973,7 @@ public class OnlyCyberSkanksSystem extends ScriptableSystem {
         let req = CommentPool.GetWhaleSpicyRequest(this.m_activeWhaleReqId, rank.tier);
         let reqVibe = CommentPool.GetVibeName(req.requiredVibeIndex);
         let scaledCash = OCSSettings.ScaleEddies(this.GetGameInstance(), req.bonusEddies);
-        this.PushActivity(s"Whale Spicy DM from @\(req.whaleHandle): NSFW [\(reqVibe)] for +€$\(scaledCash)!");
+        this.PushActivity(s"Whale Spicy DM from @\(req.whaleHandle): SPICY [\(reqVibe)] for +€$\(scaledCash)!");
         return req.whaleHandle;
     }
 
@@ -1216,7 +1216,7 @@ public class OnlyCyberSkanksSystem extends ScriptableSystem {
                 milestoneBanner += "  |  ";
             }
             milestoneBanner += s"WHALE SPICY REQUEST FILLED by @\(whaleReq.whaleHandle) (+€$\(fulfilledWhaleCash))!";
-            this.PushActivity(s"Filled @\(whaleReq.whaleHandle)'s NSFW request (+€$\(fulfilledWhaleCash))!");
+            this.PushActivity(s"Filled @\(whaleReq.whaleHandle)'s SPICY request (+€$\(fulfilledWhaleCash))!");
         } else if isOriginal {
             let newWhaleHandle = this.TrySpawnWhaleSpicyRequest(shot.isNSFW);
             if StrLen(newWhaleHandle) > 0 {
@@ -1351,7 +1351,7 @@ public class OnlyCyberSkanksSystem extends ScriptableSystem {
         if likes > this.m_bestPostLikes {
             this.m_bestPostLikes = likes;
         }
-        let feedTag = shot.isNSFW ? "[NSFW]" : "[SFW]";
+        let feedTag = shot.isNSFW ? "[SPICY]" : "[FASHION]";
         this.PushActivity(s"Uploaded \(feedTag) '\(post.photoTitle)' (+€$\(postEarnings), +\(newSubs) subs)");
 
         // Keep newest posts at the top of the feed (cap at 20 for UI performance)

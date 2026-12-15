@@ -151,15 +151,15 @@ public class OCSUploadTabController extends inkLogicController {
         let uploadBtn = OCSUIFactory.CreateButton(this, "UPLOAD PHOTO", n"OnUploadPhoto", new HDRColor(0.62, 0.08, 0.36, 1.0), 235.0);
         uploadBtn.Reparent(actionsRow);
 
-        let feedToggleBtn = OCSUIFactory.CreateTabButton(this, "FEED: SFW", n"OnToggleUploadFeed", 195.0);
+        let feedToggleBtn = OCSUIFactory.CreateTabButton(this, "FEED: FASHION", n"OnToggleUploadFeed", 215.0);
         this.m_uploadFeedBtnBg = feedToggleBtn.GetWidget(n"Bg") as inkRectangle;
         this.m_uploadFeedBtnLabel = feedToggleBtn.GetWidget(n"Label") as inkText;
         feedToggleBtn.Reparent(actionsRow);
 
-        let viewGalleryBtn = OCSUIFactory.CreateButton(this, "GALLERY", n"OnGoToGallery", new HDRColor(0.16, 0.30, 0.48, 1.0), 165.0);
+        let viewGalleryBtn = OCSUIFactory.CreateButton(this, "GALLERY", n"OnGoToGallery", new HDRColor(0.16, 0.30, 0.48, 1.0), 155.0);
         viewGalleryBtn.Reparent(actionsRow);
 
-        let uploadBrightBtn = OCSUIFactory.CreateButton(this, "BRIGHT: 100%", n"OnCycleUploadBrightness", new HDRColor(0.38, 0.28, 0.08, 1.0), 205.0);
+        let uploadBrightBtn = OCSUIFactory.CreateButton(this, "BRIGHT: 100%", n"OnCycleUploadBrightness", new HDRColor(0.38, 0.28, 0.08, 1.0), 195.0);
         this.m_uploadBrightnessLabel = uploadBrightBtn.GetWidget(n"Label") as inkText;
         uploadBrightBtn.Reparent(actionsRow);
 
@@ -283,8 +283,17 @@ public class OCSUploadTabController extends inkLogicController {
 
     protected cb func OnToggleUploadFeed(evt: ref<inkPointerEvent>) -> Bool {
         if evt.IsAction(n"click") && IsDefined(this.m_owner) {
-            this.m_uploadIsNSFW = !this.m_uploadIsNSFW;
             let sys = OnlyCyberSkanksSystem.GetInstance(this.m_owner.GetGame());
+            let activeReq: WhaleSpicyRequest;
+            let hasSpicyReq = IsDefined(sys) && sys.GetActiveWhaleSpicyRequest(activeReq);
+            if !this.m_uploadIsNSFW && !hasSpicyReq {
+                this.SetStatus(
+                    "SPICY Vault is locked — wait for a Corpo Whale Spicy Request DM before uploading a SPICY photo!",
+                    new HDRColor(0.95, 0.60, 0.25, 1.0)
+                );
+                return true;
+            }
+            this.m_uploadIsNSFW = !this.m_uploadIsNSFW;
             let unused = this.m_owner.CollectUnusedShots(sys);
             if this.m_uploadIndex >= 0 && this.m_uploadIndex < ArraySize(unused) {
                 let shot = unused[this.m_uploadIndex];
@@ -331,12 +340,29 @@ public class OCSUploadTabController extends inkLogicController {
                 this.m_uploadIndex = 0;
             }
 
+            let activeReqCheck: WhaleSpicyRequest;
+            if this.m_uploadIsNSFW && !sys.GetActiveWhaleSpicyRequest(activeReqCheck) {
+                this.m_uploadIsNSFW = false;
+                this.SetStatus(
+                    "SPICY uploads require an active Whale Spicy Request! Switched back to FASHION feed.",
+                    new HDRColor(0.95, 0.60, 0.25, 1.0)
+                );
+                this.m_owner.RefreshUI();
+                return true;
+            }
+
             let shot = unused[this.m_uploadIndex];
             if NotEquals(shot.isNSFW, this.m_uploadIsNSFW) {
                 shot.isNSFW = this.m_uploadIsNSFW;
                 shot.caption = CommentPool.GetVibeCaptionForFeed(shot.vibeIndex, shot.isNSFW, shot.screenshotIndex);
             }
             let post = sys.UploadPhotoModeShot(shot);
+
+            // Reset back to FASHION if no active Spicy request remains
+            let postReqCheck: WhaleSpicyRequest;
+            if !sys.GetActiveWhaleSpicyRequest(postReqCheck) {
+                this.m_uploadIsNSFW = false;
+            }
 
             this.m_hasLoadedUploadPreview = false;
             this.m_lastUploadPreviewHash = 0u;
@@ -418,7 +444,7 @@ public class OCSUploadTabController extends inkLogicController {
         if IsDefined(this.m_uploadCollabText) {
             let collab: RivalCollabInfo;
             if sys.GetActiveCollab(collab) {
-                let reqVibe = CommentPool.GetVibeName(collab.requiredVibeIndex);
+                let reqVibe = CommentPool.GetVibeNameForFeed(collab.requiredVibeIndex, false);
                 this.m_uploadCollabText.SetVisible(true);
                 this.m_uploadCollabText.SetText(
                     s"RIVAL COLLAB DM from @\(collab.handle): \"\(collab.dmPrompt)\"  ->  Set Vibe to [\(reqVibe)] & upload for +€$\(collab.bonusEddies) & +\(collab.bonusSubs) subs!"
@@ -428,14 +454,19 @@ public class OCSUploadTabController extends inkLogicController {
             }
         }
 
+        let whaleReq: WhaleSpicyRequest;
+        let hasWhaleReq = sys.GetActiveWhaleSpicyRequest(whaleReq);
+        if !hasWhaleReq && this.m_uploadIsNSFW {
+            this.m_uploadIsNSFW = false;
+        }
+
         if IsDefined(this.m_uploadWhaleReqText) {
-            let whaleReq: WhaleSpicyRequest;
-            if sys.GetActiveWhaleSpicyRequest(whaleReq) {
+            if hasWhaleReq {
                 let wVibe = CommentPool.GetVibeName(whaleReq.requiredVibeIndex);
                 let wCash = OCSSettings.ScaleEddies(game, whaleReq.bonusEddies);
                 this.m_uploadWhaleReqText.SetVisible(true);
                 this.m_uploadWhaleReqText.SetText(
-                    s"WHALE SPICY DM from @\(whaleReq.whaleHandle): \"\(whaleReq.dmPrompt)\"  ->  Set [FEED: NSFW] + Vibe [\(wVibe)] for +€$\(wCash)!"
+                    s"WHALE SPICY DM from @\(whaleReq.whaleHandle): \"\(whaleReq.dmPrompt)\"  ->  Set [FEED: SPICY] + Vibe [\(wVibe)] for +€$\(wCash)!"
                 );
             } else {
                 this.m_uploadWhaleReqText.SetVisible(false);
@@ -443,14 +474,16 @@ public class OCSUploadTabController extends inkLogicController {
         }
 
         if IsDefined(this.m_uploadFeedBtnBg) {
-            this.m_uploadFeedBtnBg.SetTintColor(
-                this.m_uploadIsNSFW
-                    ? new HDRColor(0.72, 0.10, 0.42, 1.0)
-                    : new HDRColor(0.10, 0.44, 0.56, 1.0)
-            );
+            if this.m_uploadIsNSFW {
+                this.m_uploadFeedBtnBg.SetTintColor(new HDRColor(0.72, 0.10, 0.42, 1.0));
+            } else if hasWhaleReq {
+                this.m_uploadFeedBtnBg.SetTintColor(new HDRColor(0.10, 0.44, 0.56, 1.0));
+            } else {
+                this.m_uploadFeedBtnBg.SetTintColor(new HDRColor(0.14, 0.30, 0.40, 1.0));
+            }
         }
         if IsDefined(this.m_uploadFeedBtnLabel) {
-            this.m_uploadFeedBtnLabel.SetText(this.m_uploadIsNSFW ? "FEED: NSFW" : "FEED: SFW");
+            this.m_uploadFeedBtnLabel.SetText(this.m_uploadIsNSFW ? "FEED: SPICY" : "FEED: FASHION");
         }
 
         if IsDefined(this.m_promoStatusText) {
@@ -565,15 +598,18 @@ public class OCSUploadTabController extends inkLogicController {
         if IsDefined(this.m_uploadBadgeText) {
             if this.m_uploadIsNSFW {
                 this.m_uploadBadgeText.SetTintColor(new HDRColor(1.0, 0.34, 0.72, 1.0));
-                this.m_uploadBadgeText.SetText("[NSFW VIP VAULT]  +45% Cash & Whale Tips  |  -35% Subs");
+                this.m_uploadBadgeText.SetText("[SPICY VAULT]  +45% Cash & Whale Tips  |  -35% Subs");
+            } else if hasWhaleReq {
+                this.m_uploadBadgeText.SetTintColor(new HDRColor(0.35, 0.94, 1.0, 1.0));
+                this.m_uploadBadgeText.SetText("[FASHION FEED]  +40% Subs / -35% Cash  |  (SPICY Unlocked by Whale Request!)");
             } else {
                 this.m_uploadBadgeText.SetTintColor(new HDRColor(0.35, 0.94, 1.0, 1.0));
-                this.m_uploadBadgeText.SetText("[SFW PUBLIC FEED]  +40% Subs (Viral Growth)  |  -35% Cash");
+                this.m_uploadBadgeText.SetText("[FASHION FEED]  +40% Subs (Viral Growth)  |  -35% Cash");
             }
         }
 
         if IsDefined(this.m_uploadCaptionText) {
-            this.m_uploadCaptionText.SetText(s"Vibe [\(CommentPool.GetVibeName(shot.vibeIndex))]: \"\(shot.caption)\"");
+            this.m_uploadCaptionText.SetText(s"Vibe [\(CommentPool.GetVibeNameForFeed(shot.vibeIndex, shot.isNSFW))]: \"\(shot.caption)\"");
         }
     }
 }

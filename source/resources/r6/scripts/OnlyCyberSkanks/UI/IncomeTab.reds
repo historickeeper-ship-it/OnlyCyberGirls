@@ -181,7 +181,7 @@ public class OCSIncomeTabController extends inkLogicController {
             this.AddIncomeLine(this.m_incomeOCSContainer, s"Original Streak:       \(sys.GetUploadStreak())x  (+\(sys.GetStreakBonusPct())% Bonus)", new HDRColor(1.0, 0.88, 0.35, 1.0));
             this.AddIncomeLine(this.m_incomeOCSContainer, s"Tip Chance Bonus:      +\(rank.tipChanceBonus)% from Rank", new HDRColor(0.40, 0.95, 1.0, 1.0));
             this.AddIncomeLine(this.m_incomeOCSContainer, s"Rival Collabs Done:    \(sys.GetCompletedCollabsCount()) / 5", new HDRColor(1.0, 0.35, 0.78, 1.0));
-            this.AddIncomeLine(this.m_incomeOCSContainer, s"SFW / NSFW Drops:      \(sys.GetSFWUploadCount()) SFW / \(sys.GetNSFWUploadCount()) NSFW  (\(sys.GetCompletedWhaleRequestsCount()) Whale Requests)", new HDRColor(1.0, 0.88, 0.35, 1.0));
+            this.AddIncomeLine(this.m_incomeOCSContainer, s"Fashion / Spicy Drops: \(sys.GetSFWUploadCount()) Fashion / \(sys.GetNSFWUploadCount()) Spicy  (\(sys.GetCompletedWhaleRequestsCount()) Whale Requests)", new HDRColor(1.0, 0.88, 0.35, 1.0));
         }
 
         if IsDefined(this.m_incomeNAContainer) {

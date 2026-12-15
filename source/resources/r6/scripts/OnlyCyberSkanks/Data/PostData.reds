@@ -132,6 +132,19 @@ public class CommentPool {
     }
 
     public static func GetVibeName(vibeIndex: Int32) -> String {
+        return CommentPool.GetVibeNameForFeed(vibeIndex, true);
+    }
+
+    public static func GetVibeNameForFeed(vibeIndex: Int32, isSpicy: Bool) -> String {
+        if !isSpicy {
+            switch vibeIndex {
+                case 1: return "Kitsch Runway";
+                case 2: return "Neokitsch Luxe";
+                case 3: return "Afterlife Streetwear";
+                case 4: return "Cyber-Avant-Garde";
+                default: return "Street Editorial";
+            }
+        }
         switch vibeIndex {
             case 1: return "Jig-Jig Tease";
             case 2: return "Corpo Chic";
@@ -175,7 +188,7 @@ public class CommentPool {
                         "No armor, all heat. Tip like you just pulled off a major-league heist.",
                         "Between contracts and wearing almost nothing. Full set in the Vault.",
                         "Afterlife regulars asked for something spicier — consider it delivered.",
-                        "Off the clock, out of uniform. Exclusive NSFW drop for my heavy tippers.",
+                        "Off the clock, out of uniform. Exclusive SPICY drop for my heavy tippers.",
                         "Dangerous in the street, even worse behind the paywall."
                     ];
                     break;
@@ -183,7 +196,7 @@ public class CommentPool {
                     pool = [
                         "Direct neural overheat — uncensored 4K set straight from the chair.",
                         "Stripped the ICE and everything else. Jack in and tip to keep it live.",
-                        "Overclocked, underdressed, and strictly behind the NSFW paywall.",
+                        "Overclocked, underdressed, and strictly behind the SPICY paywall.",
                         "Zero firewalls, zero clothes — full spicy Netrunner set unlocked.",
                         "Breaching your Kiroshis with the uncropped private vault cut.",
                         "High voltage skin & cyan glow — no public Net feed can host this."
@@ -191,11 +204,11 @@ public class CommentPool {
                     break;
                 default:
                     pool = [
-                        "Uncensored Vault exclusive — too hot for the public SFW feed.",
+                        "Uncensored Vault exclusive — too hot for the public FASHION feed.",
                         "Private PPV drop for my biggest tippers. Zero filters, full heat.",
                         "You asked for spicy, V delivered. Unlock the full set right here.",
                         "No N54 censors, no clothes, just Night City after dark.",
-                        "Straight into the NSFW Vault — worth every single eddie.",
+                        "Straight into the SPICY Vault — worth every single eddie.",
                         "Keeping the whales happy tonight. Drop a tip for the next angle.",
                         "Behind the paywall where the real eddies live.",
                         "Late-night private shoot — only my VIP vault gets to see this."
@@ -206,46 +219,56 @@ public class CommentPool {
             switch vibeIndex {
                 case 1:
                     pool = [
-                        "Late-night neon glow straight from Jig-Jig Street. Hit sub for more!",
-                        "Pink holograms, wet pavement, and pure Westbrook street style.",
-                        "Walking past Jig-Jig tonight — share this shot with your crew!",
-                        "Neon reflections and midnight street aesthetic. New subs welcome!",
-                        "Westbrook after hours hits different. Public teaser before the main drop.",
-                        "Caught the Jig-Jig signs in 4K — follow the feed for daily sets."
+                        "Kitsch Runway lookbook — loud neon, chrome accents, and pure Westbrook heat.",
+                        "Pink holograms and street couture on Jig-Jig. Style over substance, chooms!",
+                        "Neon-drenched editorial straight from Japantown — share this fit with your crew!",
+                        "Electric colors, glossy synth-leather, and midnight street-fashion energy.",
+                        "Westbrook runway vibes after dark. Follow the feed for daily lookbooks!",
+                        "Shot on location under the Westbrook signs — peak Night City Kitsch."
                     ];
                     break;
                 case 2:
                     pool = [
-                        "Suite-level chrome and executive fashion. Follow for daily drops.",
-                        "City skyline above the smog line — clean Charter Hill aesthetic.",
-                        "Dressed to kill in Corpo Plaza. Sub to watch the climb to #1!",
-                        "Konpeki vibes and platinum optics — Night City luxury at its finest.",
-                        "Boardroom sharp, street smart. Share this set with your chooms!",
-                        "Executive chic — public teaser live for all new subscribers."
+                        "Neokitsch Luxe editorial — Jinguji tailoring meets Charter Hill skyline.",
+                        "High-fashion chrome and penthouse silhouettes above the smog line.",
+                        "Dressed straight out of Avante in Corpo Plaza. Sub for more luxe shoots!",
+                        "Gold-plated optics and couture lines — Night City luxury at its finest.",
+                        "Konpeki-grade fashion shoot. Clean lighting, sharp fit, zero compromises.",
+                        "Executive Neokitsch lookbook live — follow the climb to Night City #1!"
                     ];
                     break;
                 case 3:
                     pool = [
-                        "Fresh off a gig, still looking preem. Sub to follow the hustle!",
-                        "Afterlife lights, fresh iron, and a killer Night City angle.",
-                        "Between contracts and still owning the feed. Stay preem, chooms!",
-                        "Major leagues energy — drop a follow if you're riding to #1 with me.",
-                        "Survived another Watson gig, celebrated with a clean camera roll drop.",
-                        "Legend in the making. Share this feed with every merc you know!"
+                        "Afterlife Streetwear shoot — tactical layers, matte chrome, and killer angles.",
+                        "Merc couture between contracts. Who says armored weave can't be high fashion?",
+                        "Watson urban editorial — fresh jacket, custom iron, and midnight concrete.",
+                        "Major-league street style straight off the Afterlife steps. Hit subscribe!",
+                        "Hard-edged Night City streetwear lookbook — built for the streets, shot in 4K.",
+                        "Tactical chic with a rebel edge. Share this fit with every merc on the Net!"
                     ];
                     break;
                 case 4:
                     pool = [
-                        "ICE cool, optics locked on you. Jack in and hit subscribe!",
-                        "Direct neural aesthetic — clean cyan glow straight from the Net.",
-                        "Quickhacked the algorithm. Follow the feed for daily 4K shots!",
-                        "Pure cyan neon and overclocked style. New subscribers eat good here.",
-                        "Broadcasting in 4K across Night City — share with your netrunner crew!",
-                        "Zero latency, maximum style — straight from the Netrunner chair."
+                        "Cyber-Avant-Garde studio shoot — glowing circuitry and sculpted chrome.",
+                        "Holographic fabrics and cyan rim-lighting straight out of a Netrunner lookbook.",
+                        "High-tech couture meets deep-Net aesthetic. Follow for daily 4K editorials!",
+                        "Overclocked fashion — sleek synth-weave, neon accents, and razor-sharp optics.",
+                        "Future-forward Night City runway look. Broadcasting live in crisp 4K!",
+                        "Zero-latency style — dark-glass reflections and pure cybernetic elegance."
                     ];
                     break;
                 default:
-                    return CommentPool.GeneratePhotoCaption(seed);
+                    pool = [
+                        "Night City street-fashion editorial — fresh off the Kiroshis in 4K.",
+                        "Golden-hour skyline and a brand-new fit. Follow for daily fashion drops!",
+                        "No studio needed when the whole city is your runway.",
+                        "Caught the rain-slick neon just right for tonight's lookbook shoot.",
+                        "Fresh outfit check straight out of Watson — worth the follow?",
+                        "Mixing street chrome with high-fashion lines. New lookbooks every day!",
+                        "Midnight crosswalks, sharp tailoring, and pure Night City atmosphere.",
+                        "Editorial shot between gigs — keeping the city's optics glued to my feed."
+                    ];
+                    break;
             }
         }
 
@@ -267,42 +290,42 @@ public class CommentPool {
                 req.whaleHandle = "ArasakaExec_VIP";
                 req.requiredVibeIndex = 2;
                 req.bonusEddies = 550 + rankBonus;
-                req.dmPrompt = "Drop something spicy in the NSFW Vault with a [Corpo Chic] vibe — I'll wire a fat bonus.";
+                req.dmPrompt = "Drop something hot in the SPICY Vault with a [Corpo Chic] vibe — I'll wire a fat bonus.";
                 req.shoutoutComment = "WHALE REQUEST FULFILLED! Worth every eddie — transferring your executive bonus now, V.";
                 break;
             case 2:
                 req.whaleHandle = "CharterHillSugar";
                 req.requiredVibeIndex = 1;
                 req.bonusEddies = 500 + rankBonus;
-                req.dmPrompt = "Craving an uncensored [Jig-Jig Tease] NSFW drop tonight. Deliver it and I'll tip huge!";
+                req.dmPrompt = "Craving an uncensored [Jig-Jig Tease] SPICY drop tonight. Deliver it and I'll tip huge!";
                 req.shoutoutComment = "OH YES! Pure Jig-Jig fire in the Vault — biggest tip of the night just landed!";
                 break;
             case 3:
                 req.whaleHandle = "MilitechWhale";
                 req.requiredVibeIndex = 3;
                 req.bonusEddies = 600 + rankBonus;
-                req.dmPrompt = "Give me a spicy NSFW [Afterlife VIP] set — eddies are loaded and ready to transfer.";
+                req.dmPrompt = "Give me a SPICY [Afterlife VIP] set — eddies are loaded and ready to transfer.";
                 req.shoutoutComment = "EXACTLY what I paid for. Best spicy creator in Night City — bonus wired!";
                 break;
             case 4:
                 req.whaleHandle = "KiroshiBoardVIP";
                 req.requiredVibeIndex = 4;
                 req.bonusEddies = 575 + rankBonus;
-                req.dmPrompt = "Looking for a private NSFW [Netrunner Glow] drop. Post it to the Vault for a VIP payout!";
+                req.dmPrompt = "Looking for a private SPICY [Netrunner Glow] drop. Post it to the Vault for a VIP payout!";
                 req.shoutoutComment = "Overclocked my optics with that Vault drop! Private whale bonus sent!";
                 break;
             case 5:
                 req.whaleHandle = "KonpekiSuite99";
                 req.requiredVibeIndex = 2;
                 req.bonusEddies = 650 + rankBonus;
-                req.dmPrompt = "My penthouse crew wants a spicy NSFW [Corpo Chic] exclusive — name your price, V.";
-                req.shoutoutComment = "Konpeki-grade perfection! Tipped double for fulfilling my NSFW request!";
+                req.dmPrompt = "My penthouse crew wants a SPICY [Corpo Chic] exclusive — name your price, V.";
+                req.shoutoutComment = "Konpeki-grade perfection! Tipped double for fulfilling my SPICY request!";
                 break;
             default:
                 req.whaleHandle = "CrystalPalaceGuest";
                 req.requiredVibeIndex = 1;
                 req.bonusEddies = 700 + rankBonus;
-                req.dmPrompt = "Bored in orbit — drop a spicy NSFW [Jig-Jig Tease] shot in the Vault for a massive tip!";
+                req.dmPrompt = "Bored in orbit — drop a SPICY [Jig-Jig Tease] shot in the Vault for a massive tip!";
                 req.shoutoutComment = "Best view from orbit! Wired a massive Crystal Palace whale bonus to your jar!";
                 break;
         }
@@ -395,77 +418,101 @@ public class CommentPool {
             "MoxSupporter"
         ];
 
-        let bodies: array<String> = [
-            "Preem shot, take my eddies!",
-            "Nova lighting, drop more from Watson!",
-            "Worth every single eddie on the sub.",
-            "That chrome is seriously next level.",
-            "My Kiroshis just glitched looking at this.",
-            "Instant tip. Post another one tonight!",
-            "Way better than Braindances tbh.",
-            "Zeroed my bank account for this feed.",
-            "Top tier Night City content right here.",
-            "Subbed for life, keep 'em coming!",
-            "Just renewed my tier — never miss a drop.",
-            "Lighting on this shot is pure art, choom.",
-            "Every gig payout I make ends up on your page.",
-            "Hottest feed on the entire Net, no contest.",
-            "Sent this to my whole crew, you're blowing up!",
-            "My ripperdoc asked why my heart rate spiked.",
-            "Need a full 4K set in this exact outfit!",
-            "Best eddies I've spent all week in Night City.",
-            "That angle should be illegal under NCPD law.",
-            "You're easily carrying Only CyberSkanks right now.",
-            "Just tipped extra — please drop a sequel!",
-            "No BD scroll in Kabuki comes close to this.",
-            "How are you even real?! Instant favorite.",
-            "Worth skipping rent in Megabuilding H10 for.",
-            "Saved to my personal shard immediately.",
-            "Pure neon perfection. Take my tips!",
-            "Tell me you're taking private bookings soon!",
-            "Already my favorite creator on the leaderboard."
-        ];
+        let bodies: array<String>;
+        if isNSFW {
+            bodies = [
+                "Damn V, you're gonna fry my neural link posting shots like this.",
+                "Instant unlock — worth every single eddie and then some.",
+                "My Kiroshis just overheated zooming in on this set.",
+                "Forget Lizzie's BDs, nothing in Night City turns me on like your Vault.",
+                "Bare skin, neon glow, zero chill — take my eddies right now.",
+                "Just locked my apartment door and tipped double. Drop another one tonight!",
+                "Zeroed my bank account for this Vault drop and I'd do it again.",
+                "My ripperdoc warned me about my heart rate — worth the risk, V.",
+                "That curve and that lighting should be flat-out illegal under NCPD law.",
+                "I've been staring at this shot for ten minutes straight. Pure sin.",
+                "Every gig payout I make ends up in your SPICY Vault.",
+                "Filthiest, hottest feed on the entire Net — nobody even comes close.",
+                "Just tipped extra — please tell me there's an even naughtier angle coming!",
+                "No black-market scroll on Jig-Jig Street hits half as hard as this.",
+                "Worth skipping rent in Megabuilding H10 just to see you undress.",
+                "Saved straight to my private encrypted shard. Don't ever stop, V.",
+                "Tell me you're taking private bookings — I'd pay triple just to touch.",
+                "Unlocked the SPICY Vault in 0.1 seconds — holy hell, V!",
+                "You know exactly what you're doing to us behind that paywall.",
+                "Finally went full SPICY — worth every eddie of the VIP tier and more!",
+                "If my output catches me looking at this, I'm blaming you, V.",
+                "Pure after-dark temptation. Take all my eddies already!"
+            ];
+        } else {
+            bodies = [
+                "That outfit is straight fire — where'd you score that jacket?!",
+                "Nova lighting on this shoot, pure magazine-cover quality!",
+                "Cleanest fashion aesthetic in Night City, instant sub!",
+                "Just shared your FASHION feed to my whole crew — everyone's following!",
+                "That chrome-to-fabric contrast is seriously next level.",
+                "Jinguji should be paying YOU to model their next line.",
+                "The framing and neon reflections on this shot are pure art, choom.",
+                "Best street-fashion lookbook on the entire Net right now!",
+                "Need a full 4K editorial set in this exact outfit!",
+                "Color palette on this shoot is immaculate — instant follow.",
+                "You make Night City look like a high-fashion runway.",
+                "Saved this straight to my style inspiration shard!",
+                "Preem streetwear! My whole squad is copying this fit tonight.",
+                "Lighting, pose, chrome — 10/10 editorial shot.",
+                "Trending across Watson right now, best style feed on Only CyberSkanks!",
+                "Seriously, who's your stylist? Every drop looks like a cover shoot.",
+                "Top-tier Night City photography right here. Keep the lookbooks coming!",
+                "That silhouette against the neon skyline is unreal. Subbed!"
+            ];
+        }
 
         if rankTier >= 3 || vibeIndex == 3 {
             ArrayPush(authors, "AfterlifeMerc");
             ArrayPush(authors, "LizzieVIP_77");
             ArrayPush(authors, "JapantownFixer");
             ArrayPush(authors, "RogueFan_NC");
-            ArrayPush(bodies, "Saw you climbing the charts — whole Afterlife is subbed.");
-            ArrayPush(bodies, "If you're ever taking private bookings, I'm paying top eddie.");
-            ArrayPush(bodies, "Just cleared a fixer gig and dropped half the cut right here.");
+            if isNSFW {
+                ArrayPush(bodies, "Half the Afterlife is hiding in the booths checking your SPICY Vault right now.");
+                ArrayPush(bodies, "Name your price for a private night, V — merc eddies spend fast.");
+                ArrayPush(bodies, "Just cleared a fixer contract and blew half the cut on your Vault.");
+            } else {
+                ArrayPush(bodies, "Tactical streetwear done right — whole Afterlife is following your lookbooks!");
+                ArrayPush(bodies, "Armored weave never looked this good. Preem merc fashion, V!");
+                ArrayPush(bodies, "Best urban streetwear shoot in Watson — instant follow from the Afterlife crew.");
+            }
         }
 
         if vibeIndex == 1 {
             ArrayPush(authors, "JigJigVIP");
             ArrayPush(authors, "WestbrookOwl");
-            ArrayPush(bodies, "Pure Jig-Jig energy — best drop on the feed tonight!");
-            ArrayPush(bodies, "Neon glow on point, take my eddies!");
+            if isNSFW {
+                ArrayPush(bodies, "Pure Jig-Jig after-hours heat — way too wicked for the public feed!");
+                ArrayPush(bodies, "Pink neon on bare skin... take my eddies and keep teasing us!");
+            } else {
+                ArrayPush(bodies, "Peak Kitsch Runway energy! Those Westbrook neon colors pop so hard!");
+                ArrayPush(bodies, "Loud, bold, and 100% Japantown couture — love this fashion shoot!");
+            }
         } else if vibeIndex == 2 {
             ArrayPush(authors, "CorpoPlazaExec");
             ArrayPush(authors, "SakaTowerSuit");
-            ArrayPush(bodies, "Immaculate executive taste. Expect a generous tip.");
-            ArrayPush(bodies, "Finally a creator with true Corpo Plaza class.");
+            if isNSFW {
+                ArrayPush(bodies, "Penthouse temptation at its finest. Expect an obscene corporate tip.");
+                ArrayPush(bodies, "Silk on the floor, chrome in the light — pure Corpo Plaza sin.");
+            } else {
+                ArrayPush(bodies, "Pure Neokitsch Luxe — looks straight out of an Avante flagship lookbook!");
+                ArrayPush(bodies, "Jinguji tailoring and Charter Hill elegance. Best high-fashion feed in NC!");
+            }
         } else if vibeIndex == 4 {
             ArrayPush(authors, "IceBreaker_77");
             ArrayPush(authors, "NetwatchDropout");
-            ArrayPush(bodies, "Daemon uploaded straight to my heart. Take my eddies!");
-            ArrayPush(bodies, "Overclocked my optics just looking at this drop.");
-        }
-
-        if isNSFW {
-            ArrayPush(bodies, "Unlocked the NSFW Vault in 0.1 seconds — worth EVERY single eddie!");
-            ArrayPush(bodies, "Way hotter than any black-market BD on Jig-Jig Street!");
-            ArrayPush(bodies, "Zeroed my wallet for this Vault set and I regret NOTHING.");
-            ArrayPush(bodies, "My Kiroshis almost overheated — drop another spicy set tonight!");
-            ArrayPush(bodies, "Best private PPV drop on Only CyberSkanks, take this tip!");
-            ArrayPush(bodies, "Finally went full NSFW — worth every eddie of the VIP tier!");
-        } else {
-            ArrayPush(bodies, "Just shared your SFW feed to my whole crew — instant sub!");
-            ArrayPush(bodies, "Cleanest aesthetic in Night City, had to hit subscribe!");
-            ArrayPush(bodies, "Love the teaser shots — got me hooked on your page!");
-            ArrayPush(bodies, "Trending across Watson right now, everyone's subbing!");
-            ArrayPush(bodies, "Preem street style! Dropping a follow right away.");
+            if isNSFW {
+                ArrayPush(bodies, "Zero ICE, zero clothes — you just melted my cyberdeck, V!");
+                ArrayPush(bodies, "Overclocked my optics and my pulse. Best dirty Netrunner drop on the Net!");
+            } else {
+                ArrayPush(bodies, "That Cyber-Avant-Garde lighting and synth-weave styling is unreal!");
+                ArrayPush(bodies, "Future-forward chrome couture — looks like a Kiroshi flagship ad shoot!");
+            }
         }
 
         let whaleAuthors: array<String> = [
@@ -483,18 +530,18 @@ public class CommentPool {
 
         let whaleBodies: array<String> = isNSFW
             ? [
-                "Now THAT is what I pay VIP eddies for. Keep the NSFW Vault loaded!",
-                "Unlocked instantly — transferring an executive bonus straight to your jar.",
-                "Best spicy drop in Night City. Name your price for a private set!",
-                "Worth a whole quarterly bonus. More NSFW drops like this, V!",
-                "Putting this private set straight on my penthouse SmartFrame — huge tip incoming!",
-                "You own the NSFW Vault on Only CyberSkanks. Take these eddies!"
+                "Now THAT is what I burn corporate eddies for. Keep the SPICY Vault filthy, V!",
+                "Unlocked in a heartbeat — wiring an obscene executive tip straight to your jar.",
+                "Best wicked drop in Night City. Name your price for a private penthouse night!",
+                "Worth an entire quarterly bonus. Keep showing off like this and I'm yours.",
+                "Locked my suite door and put this on my SmartFrame — massive whale tip incoming!",
+                "You own every high roller on Only CyberSkanks. Take these eddies and keep teasing!"
             ]
             : [
-                "Great teaser, V — drop something spicier in the NSFW Vault and I'll tip double!",
-                "Love the look, now give us an uncensored NSFW set and watch my eddies fly.",
-                "Clean shot! Post a spicy Vault drop next and I'll empty my corporate account.",
-                "Private meetup or NSFW Vault next? Eddies are no object.",
+                "Great fashion teaser, V — drop something in the SPICY Vault and I'll tip double!",
+                "Love the look, now give us an uncensored SPICY set and watch my eddies fly.",
+                "Clean shot! Post a SPICY Vault drop next and I'll empty my corporate account.",
+                "Private meetup or SPICY Vault next? Eddies are no object.",
                 "Top of my feed every night — waiting on that next spicy Vault exclusive!"
             ];
 
