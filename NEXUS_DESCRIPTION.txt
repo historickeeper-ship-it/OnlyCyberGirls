@@ -1,5 +1,5 @@
-[center][size=6][color=#ff2e88][b]ONLY CYBERSKANKS[/b][/color][/size]
-[size=4][color=#33e6ff][b]NETdir://onlycyberskanks.net — Night City's Premier Creator Hustle[/b][/color][/size]
+[center][size=6][color=#ff2e88][b]ONLY CYBERGIRLS[/b][/color][/size]
+[size=4][color=#33e6ff][b]NETdir://onlycybergirls.net — Night City's Premier Creator Hustle[/b][/color][/size]
 [size=2][i]Turn V's real Photo Mode shots into subscribers, eddies, rival beef, private VIP meetups, and one very obsessed Netrunner stalker.[/i][/size][/center]
 
 [line]
@@ -8,7 +8,7 @@
 
 [size=4][color=#ff2e88][b]// OVERVIEW[/b][/color][/size]
 
-[b]Only CyberSkanks[/b] adds a fully interactive creator platform ([color=#33e6ff][b]NETdir://onlycyberskanks.net[/b][/color]) directly into V's in-game desktop computers via Browser Extension.
+[b]Only CyberGirls[/b] adds a fully interactive creator platform ([color=#33e6ff][b]NETdir://onlycybergirls.net[/b][/color]) directly into V's in-game desktop computers via Browser Extension.
 
 Using Cyberpunk 2077 2.2+'s native Photo Mode gallery API, the site streams your [b]actual Photo Mode captures[/b] straight from [code]%USERPROFILE%\Pictures\Cyberpunk 2077[/code] into the in-game browser — no C++ plugins, no external converters, no manual renaming. Pick a shot, roll a Night City vibe and caption, publish it to your feed, climb a live 13-creator leaderboard, cash out eddies, and watch your fame ripple out onto the streets of Night City.
 
@@ -61,10 +61,10 @@ No patches or config toggles needed — every integration detects automatically 
 [list]
 [*][b][color=#30fa9e]Negotiable Affection — A Joytoy Side Hustle[/color][/b]
 [list]
-[*][b]Rank Synergy Bonuses:[/b] Climbing Only CyberSkanks ranks grants [b]+5% to +50% Shift Pay[/b] (+10% extra at #1 on the leaderboard), [b]+8% to +100% Client Demand[/b], [b]+1 to +12 Client Satisfaction[/b], and [b]+1 to +4 BedCred[/b] per rank-up (+19 BC total across all 10 ranks).
-[*][b]Two-Way Word-of-Mouth:[/b] Good Negotiable Affection shifts organically grow your Only CyberSkanks subscriber count.
+[*][b]Rank Synergy Bonuses:[/b] Climbing Only CyberGirls ranks grants [b]+5% to +50% Shift Pay[/b] (+10% extra at #1 on the leaderboard), [b]+8% to +100% Client Demand[/b], [b]+1 to +12 Client Satisfaction[/b], and [b]+1 to +4 BedCred[/b] per rank-up (+19 BC total across all 10 ranks).
+[*][b]Two-Way Word-of-Mouth:[/b] Good Negotiable Affection shifts organically grow your Only CyberGirls subscriber count.
 [*][b]Private VIP Meetups (CONTACT Tab):[/b] Subscribers DM V for private street-to-apartment VIP meets booked directly from NA-supported apartments (H10, Northside, Japantown, Corpo Plaza, The Glen, or enabled NA Custom Locations). Booking sets a neon-pink map pin, auto-GPS (with fast-travel restore), single close-range 3D marker, Quest Journal card, and live HUD tracker — with zero-risk shift protection so your booked VIP never no-shows or glitches out.
-[*][b]Tier 3+ DollChip Telemetry Gate:[/b] Install a [b]Tier 3+ (Rare or higher) DollChip[/b] to sync Juli's live BedCred standing, shift stats, and loyal client memory straight into your Only CyberSkanks dashboard (until then, check in with Juli on your Holo-phone).
+[*][b]Tier 3+ DollChip Telemetry Gate:[/b] Install a [b]Tier 3+ (Rare or higher) DollChip[/b] to sync Juli's live BedCred standing, shift stats, and loyal client memory straight into your Only CyberGirls dashboard (until then, check in with Juli on your Holo-phone).
 [/list]
 [*][b][color=#30fa9e]NA Client List[/color][/b]
 VIP meetups automatically pull authentic area-matched Night City locals, faction regulars, and Named Lore VIPs (at Rank 7+) for the exact district you booked from, respecting your Negotiable Affection sexuality & living-NPC settings.
@@ -101,15 +101,15 @@ Places VIP meetup and stalker showdown markers on real surveyed Night City stree
 [b]Installing (Vortex / MO2 — Recommended):[/b]
 [list=1]
 [*]Install all required frameworks above.
-[*]Install [b]Only CyberSkanks[/b] using Vortex or Mod Organizer 2 and enable it.
-[*]Launch the game, snap at least one photo in [b]Photo Mode (N)[/b], open any in-game computer, and visit [b]NETdir://onlycyberskanks.net[/b].
+[*]Install [b]Only CyberGirls[/b] using Vortex or Mod Organizer 2 and enable it.
+[*]Launch the game, snap at least one photo in [b]Photo Mode (N)[/b], open any in-game computer, and visit [b]NETdir://onlycybergirls.net[/b].
 [/list]
 
 [b]Manual Install:[/b]
 Drop the [code]archive[/code] and [code]r6[/code] folders directly into your Cyberpunk 2077 root directory.
 
 [b]Uninstalling Safely (Mid-Playthrough Safe):[/b]
-Finish or cancel any active Only CyberSkanks VIP meetup, save your game, then disable/uninstall via Vortex (or delete [code]archive\pc\mod\OnlyCyberSkanks.archive[/code], [code]r6\scripts\OnlyCyberSkanks\[/code], and [code]r6\tweaks\OnlyCyberSkanks\[/code]). Safe to remove mid-playthrough with no save corruption.
+Finish or cancel any active Only CyberGirls VIP meetup, save your game, then disable/uninstall via Vortex (or delete [code]archive\pc\mod\OnlyCyberGirls.archive[/code], [code]r6\scripts\OnlyCyberGirls\[/code], and [code]r6\tweaks\OnlyCyberGirls\[/code]). Safe to remove mid-playthrough with no save corruption.
 
 [line]
 
