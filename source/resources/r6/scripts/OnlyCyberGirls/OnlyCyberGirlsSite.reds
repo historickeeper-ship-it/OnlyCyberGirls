@@ -19,8 +19,8 @@ public class OnlyCyberGirlsSiteListener extends BrowserEventsListener {
 
         this.m_siteData.address = "NETdir://onlycybergirls.net";
         this.m_siteData.shortName = "Only CyberGirls";
-        this.m_siteData.iconAtlasPath = r"onlycyberskanks\\gui\\icons\\ocs_site_icon.inkatlas";
-        this.m_siteData.iconTexturePart = n"ocs_logo";
+        this.m_siteData.iconAtlasPath = r"onlycybergirls\\gui\\icons\\onlycybergirls_icons.inkatlas";
+        this.m_siteData.iconTexturePart = n"ocg_logo";
 
         // Seed from session cache only on PC init (no eager disk scan on unrelated computers;
         // disk scan runs lazily when the player actually opens Only CyberGirls).

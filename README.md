@@ -21,9 +21,9 @@ Install these core frameworks for **Cyberpunk 2077 2.2+ (PC)** first:
 
 ## Packing with WolvenKit (Including Custom Site Icon)
 1. Open `OnlyCyberGirls.cpmodproj` in **WolvenKit**.
-2. To bundle the custom **Night City Skank Works** icon (`source\raw\onlycyberskanks\gui\icons\ocs_site_icon.png`):
-   - Open **Tools → Import Tool**, select `ocs_site_icon.png`, set `TextureGroup` to `TEXG_Generic_UI`, and click **Import** (creates `source\archive\onlycyberskanks\gui\icons\ocs_site_icon.xbm`).
-   - Create an **InkAtlas** at `source\archive\onlycyberskanks\gui\icons\ocs_site_icon.inkatlas` pointing to `onlycyberskanks\gui\icons\ocs_site_icon.xbm` with a texture part named **`ocs_logo`** (`0,0` to `1,1`).
+2. To bundle the custom **Only CyberGirls** icon & stalker avatar atlas (`source\raw\onlycybergirls\gui\icons\onlycybergirls_icons.png` and `onlycybergirls_icons_1080.png`):
+   - Open **Tools → Import Tool**, select `onlycybergirls_icons.png` and `onlycybergirls_icons_1080.png`, set `TextureGroup` to `TEXG_Generic_UI`, and click **Import** (creates `source\archive\onlycybergirls\gui\icons\onlycybergirls_icons.xbm` and `onlycybergirls_icons_1080.xbm`).
+   - Verify the **InkAtlas** at `source\archive\onlycybergirls\gui\icons\onlycybergirls_icons.inkatlas` points to those `.xbm` files with texture parts **`ocg_logo`** and **`ocg_stalker_avatar`**.
 3. Use **Pack** / **Install** (or **Pack as Zip**). WolvenKit will bundle both `source\archive\...` (the icon `.archive`) and `source\resources\r6\...` into `packed\`.
 
 ## Manual Installation
